@@ -1,22 +1,13 @@
-use std::collections::HashMap;
+use std::{cmp::Reverse, collections::HashMap};
 
 use crate::{
     parser_utils::{chr, nat},
+    utils::count,
     Day,
 };
 use parser_combinators::Parser;
 
 pub struct Day1;
-
-fn sorted_counts(input: <Day1 as Day>::Input) -> Vec<(u64, u64)> {
-    let mut counts: HashMap<u64, u64> = HashMap::new();
-    input.into_iter().for_each(|n| {
-        counts.entry(n).and_modify(|c| *c += 1).or_insert(1);
-    });
-    let mut vec_counts: Vec<_> = counts.into_iter().collect();
-    vec_counts.sort_by_key(|(_, c)| *c);
-    vec_counts
-}
 
 impl Day for Day1 {
     type Input = Vec<u64>;
@@ -30,13 +21,14 @@ impl Day for Day1 {
     }
 
     fn solve_easy(input: Self::Input) -> u64 {
-        let mut counts = sorted_counts(input);
-        counts.reverse();
+        let mut counts = count(input).into_iter().collect::<Vec<_>>();
+        counts.sort_by_key(|(_, c)| Reverse(*c));
         counts[0].0 * counts[1].0 * counts[2].0
     }
 
     fn solve_hard(input: Self::Input) -> u64 {
-        let counts = sorted_counts(input);
+        let mut counts = count(input).into_iter().collect::<Vec<_>>();
+        counts.sort_by_key(|(_, c)| *c);
         counts[0].0 * counts[1].0 * counts[2].0
     }
 }
