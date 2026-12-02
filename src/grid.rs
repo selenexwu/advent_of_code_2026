@@ -1,6 +1,6 @@
 use std::ops::{Index, IndexMut};
 
-use parser_combinators::{Parser, read};
+use parser_combinators::Parser;
 
 use crate::parser_utils::chr;
 
@@ -14,13 +14,13 @@ pub struct Grid<T> {
 }
 
 impl<T> Grid<T> {
-    pub fn new(grid : Vec<Vec<T>>) -> Self {
+    pub fn new(grid: Vec<Vec<T>>) -> Self {
         let width = grid[0].len();
         let height = grid.len();
         Grid {
             items: grid.into_iter().flatten().collect(),
             width: width as i64,
-            height: height as i64
+            height: height as i64,
         }
     }
 
@@ -49,12 +49,12 @@ impl<T> Grid<T> {
         (0..self.height).flat_map(|r| (0..self.width).map(move |c| (r, c)))
     }
 
-    pub fn neighbor_indices8(&self, point: Point) -> Vec<Point> {        
-        let mut neighbors : Vec<Point> = Vec::new();
+    pub fn neighbor_indices8(&self, point: Point) -> Vec<Point> {
+        let mut neighbors: Vec<Point> = Vec::new();
         for dr in -1..=1 {
             for dc in -1..=1 {
                 if dr == 0 && dc == 0 {
-                    continue
+                    continue;
                 }
 
                 let new = add_points(point, (dr, dc));
@@ -89,6 +89,6 @@ impl<T> IndexMut<Point> for Grid<T> {
     }
 }
 
-pub fn parse_grid<'a, T, P: Parser<'a, char, O=T>>(p: P) -> impl Parser<'a, char, O=Grid<T>> {
+pub fn parse_grid<'a, T, P: Parser<'a, char, O = T>>(p: P) -> impl Parser<'a, char, O = Grid<T>> {
     p.many1().sep_end_by(chr('\n')).map(Grid::new)
 }

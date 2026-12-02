@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use crate::{
-    parser_utils::{chr, nat, whitespace},
+    parser_utils::{chr, nat},
     Day,
 };
 use parser_combinators::Parser;
@@ -36,7 +36,7 @@ impl Day for Day1 {
     }
 
     fn solve_hard(input: Self::Input) -> u64 {
-        let mut counts = sorted_counts(input);
+        let counts = sorted_counts(input);
         counts[0].0 * counts[1].0 * counts[2].0
     }
 }
