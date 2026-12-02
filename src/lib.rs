@@ -4,6 +4,7 @@ use parser_combinators::Parser;
 use parser_utils::parse_all;
 
 pub mod day1;
+pub mod day2;
 pub mod graph;
 pub mod grid;
 pub mod parser_utils;

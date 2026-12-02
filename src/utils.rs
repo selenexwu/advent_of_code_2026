@@ -1,5 +1,20 @@
+use std::collections::HashMap;
+use std::hash::Hash;
+
 pub fn fac(n: usize) -> usize {
     (2..=n).product()
+}
+
+pub fn count<T, I>(iter: I) -> HashMap<T, u64>
+where
+    T: Eq + Hash,
+    I: IntoIterator<Item = T>,
+{
+    let mut counts: HashMap<T, u64> = HashMap::new();
+    iter.into_iter().for_each(|w| {
+        counts.entry(w).and_modify(|c| *c += 1).or_insert(1);
+    });
+    counts
 }
 
 pub fn combinations<'a, T: Clone>(s: &'a [T], k: usize) -> Combinations<'a, T> {
