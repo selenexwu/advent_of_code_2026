@@ -1,10 +1,34 @@
-use std::ops::{Index, IndexMut};
+use std::ops::{Add, Index, IndexMut};
 
 use parser_combinators::Parser;
 
 use crate::parser_utils::chr;
 
-pub type Point = (i64, i64);
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Point {
+    pub x: i64,
+    pub y: i64,
+}
+
+impl Add for Point {
+    type Output = Point;
+
+    fn add(self, rhs: Self) -> Self::Output {
+        Point {
+            x: self.x + rhs.x,
+            y: self.y + rhs.y,
+        }
+    }
+}
+
+impl From<(i64, i64)> for Point {
+    fn from(value: (i64, i64)) -> Self {
+        Point {
+            x: value.0,
+            y: value.1,
+        }
+    }
+}
 
 #[derive(Clone, Debug)]
 pub struct Grid<T> {
@@ -33,31 +57,31 @@ impl<T> Grid<T> {
     }
 
     pub fn show<F: Fn(&T) -> char>(&self, f: F) {
-        for r in 0..self.height {
-            for c in 0..self.width {
-                print!("{}", f(&self[(r, c)]))
+        for y in 0..self.height {
+            for x in 0..self.width {
+                print!("{}", f(&self[Point { x, y }]))
             }
             println!();
         }
     }
 
     pub fn in_bounds(&self, point: Point) -> bool {
-        point.0 >= 0 && point.0 < self.height && point.1 >= 0 && point.1 < self.width
+        point.x >= 0 && point.x < self.width && point.y >= 0 && point.y < self.height
     }
 
-    pub fn index_iter(&self) -> impl Iterator<Item = Point> {
-        (0..self.height).flat_map(|r| (0..self.width).map(move |c| (r, c)))
+    pub fn index_iter(&self) -> impl Iterator<Item = Point> + use<'_, T> {
+        (0..self.height).flat_map(|y| (0..self.width).map(move |x| Point { x, y }))
     }
 
     pub fn neighbor_indices8(&self, point: Point) -> Vec<Point> {
         let mut neighbors: Vec<Point> = Vec::new();
-        for dr in -1..=1 {
-            for dc in -1..=1 {
-                if dr == 0 && dc == 0 {
+        for dx in -1..=1 {
+            for dy in -1..=1 {
+                if dx == 0 && dy == 0 {
                     continue;
                 }
 
-                let new = add_points(point, (dr, dc));
+                let new = point + Point { x: dx, y: dy };
                 if self.in_bounds(new) {
                     neighbors.push(new);
                 }
@@ -71,21 +95,17 @@ impl<T> Grid<T> {
     }
 }
 
-pub fn add_points(point1: Point, point2: Point) -> Point {
-    (point1.0 + point2.0, point1.1 + point2.1)
-}
-
 impl<T> Index<Point> for Grid<T> {
     type Output = T;
 
     fn index(&self, index: Point) -> &Self::Output {
-        &self.items[(index.0 * self.width + index.1) as usize]
+        &self.items[(index.y * self.width + index.x) as usize]
     }
 }
 
 impl<T> IndexMut<Point> for Grid<T> {
     fn index_mut(&mut self, index: Point) -> &mut Self::Output {
-        &mut self.items[(index.0 * self.width + index.1) as usize]
+        &mut self.items[(index.y * self.width + index.x) as usize]
     }
 }
 
