@@ -1,4 +1,4 @@
-use std::{cmp::Reverse, collections::HashMap};
+use std::cmp::Reverse;
 
 use crate::{
     parser_utils::{chr, nat},

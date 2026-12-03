@@ -1,4 +1,4 @@
-use crate::{Day, parser_utils::{chr, nat, whitespace}};
+use crate::Day;
 use parser_combinators::Parser;
 
 pub struct Day0;
@@ -9,12 +9,12 @@ impl Day for Day0 {
     fn day_number() -> i32 {
         0
     }
-    
-    fn parse_easy<'a>() -> impl Parser<'a, char, O=Self::Input> {
+
+    fn parse_easy<'a>() -> impl Parser<'a, char, O = Self::Input> {
         todo!()
     }
 
-    fn solve_easy(input : Self::Input) -> u64 {
+    fn solve_easy(input: Self::Input) -> u64 {
         println!("{input:?}");
         todo!()
     }
