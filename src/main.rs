@@ -1,6 +1,6 @@
 use std::env::args;
 
-use aoc_2026::{day1::Day1, day2::Day2, day3::Day3, Day};
+use aoc_2026::{day1::Day1, day2::Day2, day3::Day3, day4::Day4, Day};
 
 fn main() {
     let args: Vec<_> = args().skip(1).take(3).collect();
@@ -18,7 +18,7 @@ fn main() {
         Day1::run,
         Day2::run,
         Day3::run,
-        // Day4::run,
+        Day4::run,
         // Day5::run,
         // Day6::run,
         // Day7::run,
