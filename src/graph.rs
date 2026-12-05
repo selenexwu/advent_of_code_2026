@@ -62,6 +62,14 @@ where
     fn outgoing(&self, n: &N) -> Option<HashMap<N, E>> {
         self.0.get(n).cloned()
     }
+
+    fn get(&self, n1: &N, n2: &N) -> Option<E> {
+        self.0.get(n1)?.get(n2).cloned()
+    }
+
+    fn has_edge(&self, n1: &N, n2: &N) -> bool {
+        self.0.get(n1).is_some_and(|es| es.contains_key(n2))
+    }
 }
 
 impl<N, E> HashGraph<N, E>
