@@ -1,4 +1,4 @@
-use std::ops::{Add, Index, IndexMut};
+use std::ops::{Add, Index, IndexMut, Sub};
 
 use parser_combinators::Parser;
 
@@ -17,6 +17,17 @@ impl Add for Point {
         Point {
             x: self.x + rhs.x,
             y: self.y + rhs.y,
+        }
+    }
+}
+
+impl Sub for Point {
+    type Output = Point;
+
+    fn sub(self, rhs: Self) -> Self::Output {
+        Point {
+            x: self.x - rhs.x,
+            y: self.y - rhs.y,
         }
     }
 }
@@ -92,6 +103,13 @@ impl<T> Grid<T> {
 
     pub fn neighbors8(&self, point: Point) -> impl Iterator<Item = &T> {
         self.neighbor_indices8(point).into_iter().map(|p| &self[p])
+    }
+
+    pub fn find(&self, needle: &T) -> Option<Point>
+    where
+        T: Eq,
+    {
+        self.index_iter().filter(|i| self[*i] == *needle).next()
     }
 }
 
