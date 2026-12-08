@@ -33,13 +33,18 @@ pub fn digit<'a>() -> impl Parser<'a, char, O = &'a char> {
 
 pub fn nat<'a, N>() -> impl Parser<'a, char, O = N>
 where
-    N : FromStr,
+    N: FromStr,
     <N as FromStr>::Err: Debug,
 {
-    digit().many1().map(|ds| ds.into_iter().collect::<String>().parse().expect("digits parse to int"))
+    digit().many1().map(|ds| {
+        ds.into_iter()
+            .collect::<String>()
+            .parse()
+            .expect("digits parse to int")
+    })
 }
 
-pub fn parse_all<'a, O, P : Parser<'a, char, O=O>>(parser : P, input : &'a [char]) -> O {
+pub fn parse_all<'a, O, P: Parser<'a, char, O = O>>(parser: P, input: &'a [char]) -> O {
     let (res, rest) = parser.parse(input).expect("parse succeeds");
     if !rest.is_empty() {
         println!("{rest:?}");
