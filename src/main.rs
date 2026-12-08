@@ -1,7 +1,8 @@
 use std::env::args;
 
 use aoc_2026::{
-    day1::Day1, day2::Day2, day3::Day3, day4::Day4, day5::Day5, day6::Day6, day7::Day7, Day,
+    day1::Day1, day2::Day2, day3::Day3, day4::Day4, day5::Day5, day6::Day6, day7::Day7, day8::Day8,
+    Day,
 };
 
 fn main() {
@@ -24,7 +25,7 @@ fn main() {
         Day5::run,
         Day6::run,
         Day7::run,
-        // Day8::run,
+        Day8::run,
         // Day9::run,
         // Day10::run,
     ];

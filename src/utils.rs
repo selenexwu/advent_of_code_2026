@@ -78,3 +78,14 @@ impl<'a, T: Clone> Iterator for Combinations<'a, T> {
         Some(res)
     }
 }
+
+pub fn quadratic_formula(a: f64, b: f64, c: f64) -> Option<(f64, f64)> {
+    let discriminant = b * b - 4.0 * a * c;
+    if discriminant < 0.0 {
+        return None;
+    }
+    let disc_sqrt = discriminant.sqrt();
+    let sol1 = (-b + disc_sqrt) / (2.0 * a);
+    let sol2 = (-b - disc_sqrt) / (2.0 * a);
+    Some((sol1.min(sol2), sol1.max(sol2)))
+}
